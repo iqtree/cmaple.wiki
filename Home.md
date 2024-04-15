@@ -92,11 +92,17 @@ Additionally, one can specify the number of replicates (default, 1000) and the e
 
 ### 6. Convert an alignment to a different format
 
-One can use the `-out-aln` option to write an input alignment to a file in a specific format such as PHYLIP, FASTA, or [MAPLE][MAPLE_FORMAT] format. For example, the following command
+One can use the `-out-aln` option to write an input alignment to a file in a specific format such as [MAPLE][MAPLE_FORMAT] (*default*), PHYLIP, or FASTA format. For example, the following command
 
-    cmaple -aln example.maple -out-aln aln.phy,PHYLIP
+    cmaple -aln aln.phy -out-aln aln.maple
    
-writes the input alignment to `aln.phy` file in the PHYLIP format.
+writes the input alignment `aln.phy` to `aln.maple` file in the MAPLE format.
+
+To specify the output alignment format, one can use `-out-format`, for example, the following command
+
+    cmaple -aln aln.phy -out-aln aln.fa -out-format fasta
+
+writes the input alignment `aln.phy` to `aln.fa` file in the FASTA format.
 
 ## Improving runtime even further
 CMAPLE is optimized for speed. To make it even faster, you can swap in another high-performance allocator like [jemalloc](https://github.com/jemalloc/jemalloc.git) .
@@ -168,7 +174,8 @@ All the options available in CMAPLE are shown below:
 | `-out-mul-tree` | Output the tree in multifurcating format. *DEFAULT: bifurcating tree* |
 | `-overwrite` | Overwrite output files if existing. |
 | `-ref <FILENAME>,<SEQNAME>` | Specify the reference genome by a sequence named `<SEQNAME>` from an alignment file `<FILENAME>`. |
-| `-out-aln <NAME>,<FORMAT>` | Write the input alignment to a file named `<NAME>` in a specific format `<FORMAT>` which could be PHYLIP, FASTA, or [MAPLE][MAPLE_FORMAT]. |
+| `-out-aln <NAME>` | Write the input alignment to a file named `<NAME>` in [MAPLE][MAPLE_FORMAT] (*default*), or PHYLIP, or FASTA format. |
+| `-out-format <FORMAT>` | Specify the format (MAPLE/PHYLIP/FASTA) to output the alignment with `-out-aln`. |
 | `--min-blength <NUM>` | Set the minimum branch length. *DEFAULT: 0.2 x \<one mutation per site\>* |
 | `--threshold-prob <NUM>` | Specify a relative probability threshold, which is used to ignore possible states with very low probabilities. *DEFAULT: 1e-8* |
 | `-mut-update <NUM>` | Specify the period (in term of the number of sample placements) to update the substitution rate matrix. *DEFAULT: 25* |
