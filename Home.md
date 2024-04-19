@@ -166,7 +166,7 @@ All the options available in CMAPLE are shown below:
 | `-search <TYPE>`   | Specify a [tree search type][TREE_SEARCH] as either of `FAST`, `NORMAL`, or `EXHAUSTIVE`. *DEFAULT: `NORMAL`* |
 | `-shallow-search`   | Enable a shallow tree search before a deeper tree search. *DEFAULT: No shallow search* |
 | `-branch-support`   | Compute branch supports (aLRT-SH) of the tree. |
-| `--replicates <NUM>`   | Set the number of replicates for computing branch supports (aLRT-SH). *DEFAULT: 1000* |
+| `-rep <NUM>`   | Set the number of replicates for computing branch supports (aLRT-SH). *DEFAULT: 1000* |
 | `-eps <NUM>`   | Set the epsilon value (see [Guindon et al., 2010]) for computing branch supports (aLRT-SH). *DEFAULT: 0.1*|
 | `-nt <NUM_THREADS>` | Set the number of CPU cores used for computing branch supports. One can use `-nt AUTO` to use all CPU cores available on the current machine. *DEFAULT: 1* |
 | `-pre <PREFIX>` | Specify a prefix for all output files. *DEFAULT: the alignment file name (`-aln`)* |
@@ -176,9 +176,11 @@ All the options available in CMAPLE are shown below:
 | `-ref <FILENAME>,<SEQNAME>` | Specify the reference genome by a sequence named `<SEQNAME>` from an alignment file `<FILENAME>`. |
 | `-out-aln <NAME>` | Write the input alignment to a file named `<NAME>` in [MAPLE][MAPLE_FORMAT] (*default*), or PHYLIP, or FASTA format. |
 | `-out-format <FORMAT>` | Specify the format (MAPLE/PHYLIP/FASTA) to output the alignment with `-out-aln`. |
-| `--min-blength <NUM>` | Set the minimum branch length. *DEFAULT: 0.2 x \<one mutation per site\>* |
-| `--threshold-prob <NUM>` | Specify a relative probability threshold, which is used to ignore possible states with very low probabilities. *DEFAULT: 1e-8* |
+| `-min-bl <NUM>` | Set the minimum branch length. *DEFAULT: 0.2 x \<one mutation per site\>* |
+| `-thresh-prob <NUM>` | Specify a relative probability threshold, which is used to ignore possible states with very low probabilities. *DEFAULT: 1e-8* |
 | `-mut-update <NUM>` | Specify the period (in term of the number of sample placements) to update the substitution rate matrix. *DEFAULT: 25* |
+| `-max-subs <NUM>` | Specify the maximum number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.067* |
+| `-mean-subs <NUM>` | Specify the mean number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.02* |
 | `-seed <NUM>` | Set a random number seed to reproduce a previous run. *DEFAULT: the CPU clock* |
 | `-v <MODE>`   | Set the verbose mode (`QUIET`, `MIN`, `MED`,  `MAX`, or `DEBUG`) to control the amount of messages to screen, which is uselful for debugging purposes. *DEFAULT: `MED`* |
 
