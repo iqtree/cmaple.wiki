@@ -45,13 +45,13 @@ One can specify an input tree (e.g., `tree.nwk`) in the NEWICK format using the 
 * Secondly, apply a [NORMAL](#4-set-the-tree-search-type) tree search (which does SPR moves on newly-added nodes only);
 * Finally, optimize all branch lengths.
 
-**If the input tree is complete** (which contains all the taxa in the alignment), CMAPLE will, by default, do neither placement nor tree search, but it optimizes all branch lengths. To keep the branch lengths fixed, one can add `-blfix` to the command.
+**If the input tree is complete** (which contains all the taxa in the alignment), CMAPLE will, by default, do neither placement nor tree search, but it optimizes all branch lengths. To keep the branch lengths fixed, one can add `--blfix` to the command.
 
-	    cmaple -aln example.maple -t tree.nwk -blfix
+	    cmaple -aln example.maple -t tree.nwk --blfix
 
-To use the input (complete/incomplete) tree as a starting tree to perform placements (for an incomplete tree), then consider SPR moves on all nodes, and optimize branch lengths, one can add `-search EXHAUSTIVE` to the command.
+To use the input (complete/incomplete) tree as a starting tree to perform placements (for an incomplete tree), then consider SPR moves on all nodes, and optimize branch lengths, one can add `--search EXHAUSTIVE` to the command.
 
-	    cmaple -aln example.maple -t tree.nwk -search EXHAUSTIVE
+	    cmaple -aln example.maple -t tree.nwk --search EXHAUSTIVE
         
 ### 4. Set the tree search type
 
@@ -69,38 +69,54 @@ If users input a complete tree, both `FAST` and `NORMAL` do nothing since no new
 
 If users input an incomplete tree, those tree search types have completely different behaviors as described in the above table. The runtime and the accuracy increase, in general, when changing the tree search type from the top to the bottom ones. 
 
-By default, CMAPLE applies the `NORMAL` tree search. One can change it to, e.g, the `FAST` tree search by using the `-search` option.
+By default, CMAPLE applies the `NORMAL` tree search. One can change it to, e.g, the `FAST` tree search by using the `--search` option.
 
-    cmaple -aln example.maple -t tree.nwk -search FAST
+    cmaple -aln example.maple -t tree.nwk --search FAST
 
     
-### 5. Assess branch supports with aLRT-SH
+### 5. Assess branch supports with SH-aLRT
 
 CMAPLE implemented the SH-like approximate likelihood ratio test ([Guindon et al., 2010]). To perform this test, one can run:
 
-    cmaple -aln example.maple -branch-support
+    cmaple -aln example.maple --alrt
     
 To speed up the assessment, one can employ multithreading by adding `-nt` option
 
-    cmaple -aln example.maple -branch-support -nt 8
+    cmaple -aln example.maple --alrt -nt 8
     
 In the above example, CMAPLE uses 8 threads for computing branch supports. One can use `-nt AUTO` to employ all CPU cores available on the current machine.
 
-Additionally, one can specify the number of replicates (default, 1000) and the epsilon value (default, 0.1) (see [Guindon et al., 2010]) by using `--replicates` and `-eps` options.
+Additionally, one can specify the number of replicates (default, 1000) and the epsilon value (default, 0.1) (see [Guindon et al., 2010]) by using `--replicates` and `--epsilon` options.
 
-    cmaple -aln example.maple -branch-support --replicates 5000 -eps 0.05
+    cmaple -aln example.maple --alrt --replicates 5000 --epsilon 0.05
+    
+### 6. Assess branch supports with SPRTA
 
-### 6. Convert an alignment to a different format
+CMAPLE implemented another branch support method called SPRTA ([DeMaio et al., 2024]). To perform this branch assessment, one can run:
 
-One can use the `-out-aln` option to write an input alignment to a file in a specific format such as [MAPLE][MAPLE_FORMAT] (*default*), PHYLIP, or FASTA format. For example, the following command
+    cmaple -aln example.maple --sprta
+    
+The SPRTA supports will be outputted to `example.maple.treefile.nexus`. 
 
-    cmaple -aln aln.phy -out-aln aln.maple
+By default, CMAPLE computes support values only for branches with non-zero lengths. However, one can assess all branches, including those with zero length, by using the `--zero-branch-supp` option:
+
+    cmaple -aln example.maple --sprta --zero-branch-supp
+    
+Additionally, if one want CMAPLE to output a list of alternative SPRs and their supports for each branch, include the `--out-alternative-spr` option:
+
+     cmaple -aln example.maple --sprta --out-alternative-spr
+
+### 7. Convert an alignment to a different format
+
+One can use the `--out-aln` option to write an input alignment to a file in a specific format such as [MAPLE][MAPLE_FORMAT] (*default*), PHYLIP, or FASTA format. For example, the following command
+
+    cmaple -aln aln.phy --out-aln aln.maple
    
 writes the input alignment `aln.phy` to `aln.maple` file in the MAPLE format.
 
-To specify the output alignment format, one can use `-out-format`, for example, the following command
+To specify the output alignment format, one can use `--out-format`, for example, the following command
 
-    cmaple -aln aln.phy -out-aln aln.fa -out-format fasta
+    cmaple -aln aln.phy --out-aln aln.fa --out-format fasta
 
 writes the input alignment `aln.phy` to `aln.fa` file in the FASTA format.
 
@@ -160,28 +176,36 @@ All the options available in CMAPLE are shown below:
 |`-aln <ALIGNMENT>`| Specify an input alignment file in PHYLIP, FASTA, or [MAPLE][MAPLE_FORMAT] format. |
 | `-m <MODEL>`   | Specify a model name. See [DNA Models][DNA_MODELS] and [Protein Models][AA_MODELS] for the list of supported models. *DEFAULT: GTR for DNA and LG for Protein data* |
 | `-st <SEQ_TYPE>`  | Specify a sequence type as either of `DNA` or `AA` for DNA or amino-acid sequences. *DEFAULT: auto-detect from the alignment or model* |
-| `-format <FORMAT>`  | Set the alignment format as either of PHYLIP, FASTA, [MAPLE][MAPLE_FORMAT], or AUTO. *DEFAULT: auto-detect from the alignment* |
+| `--format <FORMAT>`  | Set the alignment format as either of PHYLIP, FASTA, [MAPLE][MAPLE_FORMAT], or AUTO. *DEFAULT: auto-detect from the alignment* |
 | `-t <TREE_FILE>`   | Specify a file containing a starting tree for tree search. Note: the starting tree is not mandatory to consist all taxa in the input alignment. |
-| `-blfix`   | Keep the branch lengths of the input tree unchanged (only applicable if the input tree consists all the taxa in the alignment). |
-| `-search <TYPE>`   | Specify a [tree search type][TREE_SEARCH] as either of `FAST`, `NORMAL`, or `EXHAUSTIVE`. *DEFAULT: `NORMAL`* |
-| `-shallow-search`   | Enable a shallow tree search before a deeper tree search. *DEFAULT: No shallow search* |
-| `-branch-support`   | Compute branch supports (aLRT-SH) of the tree. |
-| `-rep <NUM>`   | Set the number of replicates for computing branch supports (aLRT-SH). *DEFAULT: 1000* |
-| `-eps <NUM>`   | Set the epsilon value (see [Guindon et al., 2010]) for computing branch supports (aLRT-SH). *DEFAULT: 0.1*|
+| `--no-reroot`   | Do not reroot the input tree. |
+| `--blfix`   | Keep the branch lengths of the input tree unchanged (only applicable if the input tree consists all the taxa in the alignment). |
+| `--ignore-annotation`   | Ignore annotations from the input tree. |
+| `--search <TYPE>`   | Specify a [tree search type][TREE_SEARCH] as either of `FAST`, `NORMAL`, or `EXHAUSTIVE`. *DEFAULT: `NORMAL`* |
+| `--shallow-search`   | Enable a shallow tree search before a deeper tree search. *DEFAULT: No shallow search* |
+| `--alrt`   | Compute branch supports (SH-aLRT) of the tree. |
+| `--replicates <NUM>`   | Set the number of replicates for computing branch supports (SH-aLRT). *DEFAULT: 1000* |
+| `--epsilon <NUM>`   | Set the epsilon value (see [Guindon et al., 2010]) for computing branch supports (SH-aLRT). *DEFAULT: 0.1*|
 | `-nt <NUM_THREADS>` | Set the number of CPU cores used for computing branch supports. One can use `-nt AUTO` to use all CPU cores available on the current machine. *DEFAULT: 1* |
-| `-pre <PREFIX>` | Specify a prefix for all output files. *DEFAULT: the alignment file name (`-aln`)* |
-| `-rep-tree` | Allow CMAPLE to replace the input tree if a better likelihood tree is found when computing branch supports. |
-| `-out-mul-tree` | Output the tree in multifurcating format. *DEFAULT: bifurcating tree* |
-| `-overwrite` | Overwrite output files if existing. |
+| `--sprta` | Compute SPRTA ([DeMaio et al., 2024]) branch supports. |
+| `--thresh-opt-diff-fac <NUM>` | A factor (which is relative to log of the sequence length) to determine whether SPRs are close to the optimal one. *DEFAULT: 1* |
+| `--zero-branch-supp` | Compute supports for zero-length branches. |
+| `--out-alternative-spr` | Output alternative SPRs and their supports. |
+| `--min-sup-alt <MIN>` |  The min support to be outputted as alternative SPRs. *DEFAULT: 0.01* |
+| `--prefix <PREFIX>` | Specify a prefix for all output files. *DEFAULT: the alignment file name (`-aln`)* |
+| `--replace-intree` | Allow CMAPLE to replace the input tree if a better likelihood tree is found when computing branch supports. |
+| `--out-mul-tree` | Output the tree in multifurcating format. *DEFAULT: bifurcating tree* |
+| `--out-internal` | Output IDs of internal nodes. |
+| `--overwrite` | Overwrite output files if existing. |
 | `-ref <FILENAME>,<SEQNAME>` | Specify the reference genome by a sequence named `<SEQNAME>` from an alignment file `<FILENAME>`. |
-| `-out-aln <NAME>` | Write the input alignment to a file named `<NAME>` in [MAPLE][MAPLE_FORMAT] (*default*), or PHYLIP, or FASTA format. |
-| `-out-format <FORMAT>` | Specify the format (MAPLE/PHYLIP/FASTA) to output the alignment with `-out-aln`. |
-| `-min-bl <NUM>` | Set the minimum branch length. *DEFAULT: 0.2 x \<one mutation per site\>* |
-| `-thresh-prob <NUM>` | Specify a relative probability threshold, which is used to ignore possible states with very low probabilities. *DEFAULT: 1e-8* |
-| `-mut-update <NUM>` | Specify the period (in term of the number of sample placements) to update the substitution rate matrix. *DEFAULT: 25* |
-| `-max-subs <NUM>` | Specify the maximum number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.067* |
-| `-mean-subs <NUM>` | Specify the mean number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.02* |
-| `-seed <NUM>` | Set a random number seed to reproduce a previous run. *DEFAULT: the CPU clock* |
+| `--out-aln <NAME>` | Write the input alignment to a file named `<NAME>` in [MAPLE][MAPLE_FORMAT] (*default*), or PHYLIP, or FASTA format. |
+| `--out-format <FORMAT>` | Specify the format (MAPLE/PHYLIP/FASTA) to output the alignment with `--out-aln`. |
+| `--min-blength <NUM>` | Set the minimum branch length. *DEFAULT: 0.2 x \<one mutation per site\>* |
+| `--thresh-prob <NUM>` | Specify a relative probability threshold, which is used to ignore possible states with very low probabilities. *DEFAULT: 1e-8* |
+| `--mut-update <NUM>` | Specify the period (in term of the number of sample placements) to update the substitution rate matrix. *DEFAULT: 25* |
+| `--max-subs <NUM>` | Specify the maximum number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.067* |
+| `--mean-subs <NUM>` | Specify the mean number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.02* |
+| `--seed <NUM>` | Set a random number seed to reproduce a previous run. *DEFAULT: the CPU clock* |
 | `-v <MODE>`   | Set the verbose mode (`QUIET`, `MIN`, `MED`,  `MAX`, or `DEBUG`) to control the amount of messages to screen, which is uselful for debugging purposes. *DEFAULT: `MED`* |
 
 
@@ -246,3 +270,4 @@ All the options available in CMAPLE are shown below:
 [Yang et al., 1998]: http://mbe.oxfordjournals.org/content/15/12/1600.abstract
 [Zharkikh, 1994]: https://doi.org/10.1007/BF00160155
 [Guindon et al., 2010]: https://doi.org/10.1093/sysbio/syq010
+[DeMaio et al., 2024]: https://doi.org/10.1101/2024.10.21.619398
