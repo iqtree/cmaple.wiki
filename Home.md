@@ -98,6 +98,8 @@ CMAPLE implemented another branch support method called SPRTA ([DeMaio et al., 2
     
 The SPRTA supports will be outputted to `example.maple.treefile.nexus`. 
 
+Note that when computing SPRTA, a NORMAL tree search will act as an EXHAUSTIVE tree search - considering applying SPRs at all nodes in the tree (see [Tree search types](#set-the-tree-search-type)). If one wants to keep the topology unchanged, please use a FAST tree search.
+
 By default, CMAPLE computes support values only for branches with non-zero lengths. However, one can assess all branches, including those with zero length, by using the `--zero-branch-supp` option:
 
     cmaple -aln example.maple --sprta --zero-branch-supp
