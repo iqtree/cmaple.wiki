@@ -92,7 +92,7 @@ Additionally, one can specify the number of replicates (default, 1000) and the e
     
 ### 6. Assess branch supports with SPRTA
 
-CMAPLE implemented another branch support method called SPRTA ([DeMaio et al., 2024]). To perform this branch assessment, one can run:
+Since CMAPLE version 1.1.0, we implemented another branch support method called SPRTA ([DeMaio et al., 2024]). To perform this branch assessment, one can run:
 
     cmaple -aln example.maple --sprta
     
