@@ -55,9 +55,9 @@ The default compiler on Mac OS X is Clang. Make sure you have the OpenMP library
 The compilation steps are the same as [compilation under Linux](#compile-under-linux). Note that at step 3, you don't need to use `-DCMAPLE_FLAGS=static` to build a static version.
 
 ## Compile under Windows
-Not tested yet!
+Not tested yet! Sorry!!!
 
-Under Windows, one may need to install the [Build Tools for Visual Studio] (https://visualstudio.microsoft.com/downloads/). which includes CMake and Clang.
+Under Windows, one may need to install the [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/). which includes CMake and Clang.
 
 0. Install the [Ninja-build](https://github.com/ninja-build/ninja) tool.
 
