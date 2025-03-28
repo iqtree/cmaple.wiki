@@ -96,17 +96,17 @@ Since CMAPLE version 1.1.0, we implemented another branch support method called 
 
     cmaple -aln example.maple --sprta
     
-The SPRTA supports will be outputted to `example.maple.treefile.nexus`. 
+The SPRTA supports will be outputted to `example.maple.treefile.nex`. 
 
 Note that when computing SPRTA, a NORMAL tree search will act as an EXHAUSTIVE tree search - considering applying SPRs at all nodes in the tree (see [Tree search types](#4-set-the-tree-search-type)). If one wants to keep the topology unchanged, please use a FAST tree search.
 
-By default, CMAPLE computes support values only for branches with non-zero lengths. However, one can assess all branches, including those with zero length, by using the `--zero-branch-supp` option:
+By default, CMAPLE computes support values only for branches with non-zero lengths. However, one can assess all branches, including those with zero length, by using the `--sprta-zero-branch` option:
 
-    cmaple -aln example.maple --sprta --zero-branch-supp
+    cmaple -aln example.maple --sprta --sprta-zero-branch
     
-Additionally, if one want CMAPLE to output a list of alternative SPRs and their supports for each branch, include the `--out-alternative-spr` option:
+Additionally, if one want CMAPLE to output a list of alternative SPRs and their supports for each branch, include the `--sprta-other-places` option:
 
-     cmaple -aln example.maple --sprta --out-alternative-spr
+     cmaple -aln example.maple --sprta --sprta-other-places
 
 ### 7. Convert an alignment to a different format
 
@@ -191,8 +191,8 @@ All the options available in CMAPLE are shown below:
 | `-nt <NUM_THREADS>` | Set the number of CPU cores used for computing branch supports. One can use `-nt AUTO` to use all CPU cores available on the current machine. *DEFAULT: 1* |
 | `--sprta` | Compute SPRTA ([DeMaio et al., 2024]) branch supports. |
 | `--thresh-opt-diff-fac <NUM>` | A factor (which is relative to log of the sequence length) to determine whether SPRs are close to the optimal one. *DEFAULT: 1* |
-| `--zero-branch-supp` | Compute supports for zero-length branches. |
-| `--out-alternative-spr` | Output alternative SPRs and their supports. |
+| `--sprta-zero-branch` | Compute supports for zero-length branches. |
+| `--sprta-other-places` | Output alternative SPRs and their supports. |
 | `--min-sup-alt <MIN>` |  The min support to be outputted as alternative SPRs. *DEFAULT: 0.01* |
 | `--prefix <PREFIX>` | Specify a prefix for all output files. *DEFAULT: the alignment file name (`-aln`)* |
 | `--replace-intree` | Allow CMAPLE to replace the input tree if a better likelihood tree is found when computing branch supports. |
