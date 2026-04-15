@@ -200,6 +200,9 @@ All the options available in CMAPLE are shown below:
 | `--out-internal` | Output IDs of internal nodes. |
 | `--overwrite` | Overwrite output files if existing. |
 | `-ref <FILENAME>,<SEQNAME>` | Specify the reference genome by a sequence named `<SEQNAME>` from an alignment file `<FILENAME>`. |
+| `--min-desc-ref <NUM>` | Set the minimum number of descendants required for a node to be selected as a local reference. *DEFAULT: 50* |
+| `--min-mut-ref <NUM>` | Set the minimum number of mutations (relative to the ancestral reference) required for a node to be selected as a local reference. *DEFAULT: 2* |
+| `--disable-local-ref` | Disable the use of multiple local references (introduced in v2.0.0) and revert to use a single reference genome at the root. |
 | `--out-aln <NAME>` | Write the input alignment to a file named `<NAME>` in [MAPLE][MAPLE_FORMAT] (*default*), or PHYLIP, or FASTA format. |
 | `--out-format <FORMAT>` | Specify the format (MAPLE/PHYLIP/FASTA) to output the alignment with `--out-aln`. |
 | `--min-blength <NUM>` | Set the minimum branch length. *DEFAULT: 0.2 x \<one mutation per site\>* |
@@ -212,8 +215,6 @@ All the options available in CMAPLE are shown below:
 | `--upward-search-extend <NUM>` | Set the number of ancestor steps (𝐻) used as the starting point for sequential placement refinement in the parallel sample placement algorithm. *DEFAULT: 5* |
 | `--seed <NUM>` | Set a random number seed to reproduce a previous run. *DEFAULT: the CPU clock* |
 | `-v <MODE>`   | Set the verbose mode (`QUIET`, `MIN`, `MED`,  `MAX`, or `DEBUG`) to control the amount of messages to screen, which is uselful for debugging purposes. *DEFAULT: `MED`* |
-
-
 
 
 [CMAPLE_RELEASES]: https://github.com/trongnhanuit/cmaple/releases
