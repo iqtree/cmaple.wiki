@@ -27,6 +27,12 @@ CMAPLE uses the default model, which is [General Time Reversible][Tavare, 1986] 
 
 * `example.maple.log`: log file captures all messages printed on the screen during the run. To report bugs, please send this log file and the input alignment (if possible) to the authors.
 
+To speed up the analysis, one can employ multithreading by adding `-nt` option
+
+    cmaple -aln example.maple -nt 8
+    
+In the above example, CMAPLE uses 8 threads for computing branch supports. One can use `-nt AUTO` to employ all CPU cores available on the current machine.
+
 
 ### 2. Specify a substitution model
 
@@ -79,14 +85,8 @@ By default, CMAPLE applies the `NORMAL` tree search. One can change it to, e.g, 
 CMAPLE implemented the SH-like approximate likelihood ratio test ([Guindon et al., 2010]). To perform this test, one can run:
 
     cmaple -aln example.maple --alrt
-    
-To speed up the assessment, one can employ multithreading by adding `-nt` option
 
-    cmaple -aln example.maple --alrt -nt 8
-    
-In the above example, CMAPLE uses 8 threads for computing branch supports. One can use `-nt AUTO` to employ all CPU cores available on the current machine.
-
-Additionally, one can specify the number of replicates (default, 1000) and the epsilon value (default, 0.1) (see [Guindon et al., 2010]) by using `--replicates` and `--epsilon` options.
+One can specify the number of replicates (default, 1000) and the epsilon value (default, 0.1) (see [Guindon et al., 2010]) by using `--replicates` and `--epsilon` options.
 
     cmaple -aln example.maple --alrt --replicates 5000 --epsilon 0.05
     
@@ -185,10 +185,10 @@ All the options available in CMAPLE are shown below:
 | `--ignore-annotation`   | Ignore annotations from the input tree. |
 | `--search <TYPE>`   | Specify a [tree search type][TREE_SEARCH] as either of `FAST`, `NORMAL`, or `EXHAUSTIVE`. *DEFAULT: `NORMAL`* |
 | `--shallow-search`   | Enable a shallow tree search before a deeper tree search. *DEFAULT: No shallow search* |
+| `-nt <NUM_THREADS>` | Set the number of CPU cores for parallelization. One can use `-nt AUTO` to use all CPU cores available on the current machine. *DEFAULT: 1* |
 | `--alrt`   | Compute branch supports (SH-aLRT) of the tree. |
 | `--replicates <NUM>`   | Set the number of replicates for computing branch supports (SH-aLRT). *DEFAULT: 1000* |
 | `--epsilon <NUM>`   | Set the epsilon value (see [Guindon et al., 2010]) for computing branch supports (SH-aLRT). *DEFAULT: 0.1*|
-| `-nt <NUM_THREADS>` | Set the number of CPU cores used for computing branch supports. One can use `-nt AUTO` to use all CPU cores available on the current machine. *DEFAULT: 1* |
 | `--sprta` | Compute SPRTA ([DeMaio et al., 2024]) branch supports. |
 | `--thresh-opt-diff-fac <NUM>` | A factor (which is relative to log of the sequence length) to determine whether SPRs are close to the optimal one. *DEFAULT: 1* |
 | `--sprta-zero-branch` | Compute supports for zero-length branches. |
@@ -207,8 +207,12 @@ All the options available in CMAPLE are shown below:
 | `--mut-update <NUM>` | Specify the period (in term of the number of sample placements) to update the substitution rate matrix. *DEFAULT: 25* |
 | `--max-subs <NUM>` | Specify the maximum number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.067* |
 | `--mean-subs <NUM>` | Specify the mean number of substitutions per site that CMAPLE is effective. *DEFAULT: 0.02* |
+| `--min-taxa-parallel <NUM>` | Set the number of samples (𝑆) used to construct the initial mini tree in the parallel sample placement algorithm. *DEFAULT: 1,000* |
+| `--samples-per-thread <NUM>` | Set the chunk factor (𝐾) in the parallel sample placement algorithm, where each processing chunk contains `NUM_THREADS × 𝐾` samples. *DEFAULT: 5* |
+| `--upward-search-extend <NUM>` | Set the number of ancestor steps (𝐻) used as the starting point for sequential placement refinement in the parallel sample placement algorithm. *DEFAULT: 5* |
 | `--seed <NUM>` | Set a random number seed to reproduce a previous run. *DEFAULT: the CPU clock* |
 | `-v <MODE>`   | Set the verbose mode (`QUIET`, `MIN`, `MED`,  `MAX`, or `DEBUG`) to control the amount of messages to screen, which is uselful for debugging purposes. *DEFAULT: `MED`* |
+
 
 
 
