@@ -82,19 +82,19 @@ By default, CMAPLE applies the `NORMAL` tree search. One can change it to, e.g, 
     
 ### 5. Assess branch supports with SH-aLRT
 
-CMAPLE implemented the SH-like approximate likelihood ratio test ([Guindon et al., 2010]). To perform this test, one can run:
+CMAPLE implemented the SH-like approximate likelihood ratio test ([Guindon et al., 2010]). To perform this test (using 8 threads), one can run:
 
-    cmaple -aln example.maple --alrt
+    cmaple -aln example.maple --alrt -nt 8
 
 One can specify the number of replicates (default, 1000) and the epsilon value (default, 0.1) (see [Guindon et al., 2010]) by using `--replicates` and `--epsilon` options.
 
-    cmaple -aln example.maple --alrt --replicates 5000 --epsilon 0.05
+    cmaple -aln example.maple --alrt -nt 8 --replicates 5000 --epsilon 0.05
     
 ### 6. Assess branch supports with SPRTA
 
-Since CMAPLE version 1.1.0, we implemented another branch support method called SPRTA ([DeMaio et al., 2024]). To perform this branch assessment, one can run:
+Since CMAPLE version 1.1.0, we implemented another branch support method called SPRTA ([DeMaio et al., 2024]). To perform this branch assessment (using 8 threads), one can run:
 
-    cmaple -aln example.maple --sprta
+    cmaple -aln example.maple --sprta -nt 8
     
 The SPRTA supports will be outputted to `example.maple.treefile.nex`. 
 
@@ -102,11 +102,11 @@ Note that when computing SPRTA, a NORMAL tree search will act as an EXHAUSTIVE t
 
 By default, CMAPLE computes support values only for branches with non-zero lengths. However, one can assess all branches, including those with zero length, by using the `--sprta-zero-branch` option:
 
-    cmaple -aln example.maple --sprta --sprta-zero-branch
+    cmaple -aln example.maple --sprta -nt 8 --sprta-zero-branch
     
 Additionally, if one want CMAPLE to output a list of alternative SPRs and their supports for each branch, include the `--sprta-other-places` option:
 
-     cmaple -aln example.maple --sprta --sprta-other-places
+     cmaple -aln example.maple --sprta -nt 8 --sprta-other-places
 
 ### 7. Site-specific rate variation models
 
