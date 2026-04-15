@@ -218,6 +218,7 @@ All the options available in CMAPLE are shown below:
 | `--min-desc-ref <NUM>` | Set the minimum number of descendants required for a node to be selected as a local reference. *DEFAULT: 50* |
 | `--min-mut-ref <NUM>` | Set the minimum number of mutations (relative to the ancestral reference) required for a node to be selected as a local reference. *DEFAULT: 2* |
 | `--disable-local-ref` | Disable the use of multiple local references (introduced in v2.0.0) and revert to use a single reference genome at the root. |
+| `--estimate-MAT` | Infer mutations along each branch and output a mutation-annotated tree (MAT) in NEXUS format, with posterior probabilities for inferred mutations. |
 | `--out-aln <NAME>` | Write the input alignment to a file named `<NAME>` in [MAPLE][MAPLE_FORMAT] (*default*), or PHYLIP, or FASTA format. |
 | `--out-format <FORMAT>` | Specify the format (MAPLE/PHYLIP/FASTA) to output the alignment with `--out-aln`. |
 | `--min-blength <NUM>` | Set the minimum branch length. *DEFAULT: 0.2 x \<one mutation per site\>* |
