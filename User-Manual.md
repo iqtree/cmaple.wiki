@@ -108,7 +108,20 @@ Additionally, if one want CMAPLE to output a list of alternative SPRs and their 
 
      cmaple -aln example.maple --sprta --sprta-other-places
 
-### 7. Convert an alignment to a different format
+### 7. Site-specific rate variation models
+
+Since version 1.2.0, CMAPLE provides advanced models to capture site-specific evolutionary patterns, which are particularly useful for large genomic datasets with heterogeneous mutation processes.
+
+To enable a **site-specific rate model**, where each site is assigned an independent scalar substitution rate, use:
+
+    cmaple -aln example.maple -m UNREST --site-spec-rate
+
+To enable the **Site-Specific Matrix (SSM) model**, where each site is assigned an independent substitution matrix (UNREST), use:
+
+    cmaple -aln example.maple -m UNREST --site-spec-matrix
+
+
+### 8. Convert an alignment to a different format
 
 One can use the `--out-aln` option to write an input alignment to a file in a specific format such as [MAPLE][MAPLE_FORMAT] (*default*), PHYLIP, or FASTA format. For example, the following command
 
@@ -177,6 +190,8 @@ All the options available in CMAPLE are shown below:
 |`-h` or `-?`| Print help usage. |
 |`-aln <ALIGNMENT>`| Specify an input alignment file in PHYLIP, FASTA, or [MAPLE][MAPLE_FORMAT] format. |
 | `-m <MODEL>`   | Specify a model name. See [DNA Models][DNA_MODELS] and [Protein Models][AA_MODELS] for the list of supported models. *DEFAULT: GTR for DNA and LG for Protein data* |
+| `--site-spec-rate` | Enable the site-specific rate model, assigning an independent scalar substitution rate to each site. |
+| `--site-spec-matrix` | Enable the Site-Specific Matrix (SSM) model, assigning an independent UNREST substitution matrix to each site. |
 | `-st <SEQ_TYPE>`  | Specify a sequence type as either of `DNA` or `AA` for DNA or amino-acid sequences. *DEFAULT: auto-detect from the alignment or model* |
 | `--format <FORMAT>`  | Set the alignment format as either of PHYLIP, FASTA, [MAPLE][MAPLE_FORMAT], or AUTO. *DEFAULT: auto-detect from the alignment* |
 | `-t <TREE_FILE>`   | Specify a file containing a starting tree for tree search. Note: the starting tree is not mandatory to consist all taxa in the input alignment. |
