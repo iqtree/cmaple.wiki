@@ -191,7 +191,7 @@ All the options available in CMAPLE are shown below:
 |`-h` or `-?`| Print help usage. |
 |`-aln <ALIGNMENT>`| Specify an input alignment file in PHYLIP, FASTA, or [MAPLE][MAPLE_FORMAT] format. |
 | `-m <MODEL>`   | Specify a model name. See [DNA Models][DNA_MODELS] and [Protein Models][AA_MODELS] for the list of supported models. *DEFAULT: GTR for DNA and LG for Protein data* |
-| `--site-rate NONE|SCALAR|MATRIX` | Specify site rate variation model. `NONE` for no rate variation; `SCALAR` for site-specific scalar rates; `MATRIX` for site-specific exchangeability matrices. *DEFAULT: NONE* |
+| `--site-rate <RATE_MODEL>` | Specify the site rate variation model: `NONE` (no rate variation), `SCALAR` (site-specific scalar rates), or `MATRIX` (site-specific exchangeability matrices). *DEFAULT: NONE* |
 | `-st <SEQ_TYPE>`  | Specify a sequence type as either of `DNA` or `AA` for DNA or amino-acid sequences. *DEFAULT: auto-detect from the alignment or model* |
 | `--format <FORMAT>`  | Set the alignment format as either of PHYLIP, FASTA, [MAPLE][MAPLE_FORMAT], or AUTO. *DEFAULT: auto-detect from the alignment* |
 | `-t <TREE_FILE>`   | Specify a file containing a starting tree for tree search. Note: the starting tree is not mandatory to consist all taxa in the input alignment. |
